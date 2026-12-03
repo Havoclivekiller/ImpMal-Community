@@ -1,9 +1,8 @@
 import { SpreadSettings } from "./spread-settings.js";
 
-Hooks.on('init', () => {
+Hooks.on("init", () => {
     registerSettings();
 });
-
 
 function registerSettings() {
     game.settings.registerMenu("impmal-community", "spreadSettingsMenu", {
@@ -178,6 +177,16 @@ function registerSettings() {
         }
     });
 
+    game.settings.register("impmal-community", "denyTheWitch", {
+        name: game.i18n.localize("IMPMAL_COMMUNITY.DenyTheWitch.Name"),
+        hint: game.i18n.localize("IMPMAL_COMMUNITY.DenyTheWitch.Hint"),
+        scope: "world",
+        config: true,
+        default: "disabled",
+        requiresReload: true,
+        type: Boolean
+    });
+
     game.settings.register("impmal-community", "forceNerf", {
         name: game.i18n.localize("IMPMAL_COMMUNITY.forceNerf.Name"),
         hint: game.i18n.localize("IMPMAL_COMMUNITY.forceNerf.Hint"),
@@ -224,12 +233,12 @@ function registerSettings() {
         type: Number
     });
 
-    Object.defineProperty(IMPMAL, 'testState', {
+    Object.defineProperty(IMPMAL, "testState", {
         get() {
             return {
                 normal: "IMPMAL.Normal",
                 advantage: "IMPMAL.Advantage",
-                disadvantage: "IMPMAL.Disadvantage",
+                disadvantage: "IMPMAL.Disadvantage"
             };
         }
     });
